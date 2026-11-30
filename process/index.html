@@ -91,7 +91,7 @@ body.rec #ctrl,body.rec #hint{display:none}
   #desc{font-size:15px;line-height:1.6}
   .key .v{font-size:26px}.key .u{font-size:14px}.key .l{font-size:13px}
   #fold{display:block;position:absolute;right:12px;top:8px;border:1px solid var(--line);background:#fff;border-radius:14px;font-size:13px;padding:4px 12px;color:var(--ink2)}
-  #ctrl{right:10px;top:10px;gap:6px}#ctrl button{font-size:13px;padding:6px 10px}
+  #ctrl{left:6px;right:8px;top:10px;gap:4px;justify-content:flex-end}#ctrl button{flex:0 1 auto;min-width:0;font-size:12px;padding:6px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* 1201：英文字較長，依字長給寬、靠右，塞不下才縮（原 13px／padding 10px 英文會超出左邊） */
   #hint{display:none}
   #subt{font-size:16px;bottom:10px}
   .tag b{font-size:13px}.tag s{font-size:11px}.tag{padding:3px 7px 4px 7px}
@@ -148,7 +148,7 @@ const loadMsg = t => { $("load").textContent = t; };
 const THREE = await import("three");
 const { GLTFLoader } = await import("three/addons/loaders/GLTFLoader.js");
 const { DRACOLoader } = await import("three/addons/loaders/DRACOLoader.js");
-const GLB_VER = "202612010232", GLB_SIZE = 19977828;
+const GLB_VER = "202612010543", GLB_SIZE = 19977828;
 const D = JSON.parse($("deck-data").textContent);
 const AUD = JSON.parse($("deck-audio").textContent || "{}");
 const REC = new URLSearchParams(location.search).has("rec");
