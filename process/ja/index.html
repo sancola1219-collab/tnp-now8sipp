@@ -148,7 +148,7 @@ const loadMsg = t => { $("load").textContent = t; };
 const THREE = await import("three");
 const { GLTFLoader } = await import("three/addons/loaders/GLTFLoader.js");
 const { DRACOLoader } = await import("three/addons/loaders/DRACOLoader.js");
-const GLB_VER = "202612082333", GLB_SIZE = 19977828;
+const GLB_VER = "202612090137", GLB_SIZE = 19977828;
 const D = JSON.parse($("deck-data").textContent);
 const AUD = JSON.parse($("deck-audio").textContent || "{}");
 const REC = new URLSearchParams(location.search).has("rec");
@@ -1371,7 +1371,7 @@ function resize() {
 }
 addEventListener("resize", resize); resize();
 async function load() {
-  const r = await fetch("model.glb?v=" + GLB_VER); if (!r.ok) throw new Error("モデルのダウンロードに失敗しました " + r.status);
+  const r = await fetch("../model.glb?v=" + GLB_VER); if (!r.ok) throw new Error("モデルのダウンロードに失敗しました " + r.status);
   const rd = r.body.getReader(), bufs = []; let got = 0;
   for (;;) { const { done, value } = await rd.read(); if (done) break; bufs.push(value); got += value.length;
     loadMsg("モデルをダウンロード中 " + Math.min(99, Math.round(got / GLB_SIZE * 100)) + "%（" + (got / 1e6).toFixed(1) + "／" + (GLB_SIZE / 1e6).toFixed(1) + " MB）"); }
