@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko" translate="no" class="notranslate"><head><meta charset="utf-8"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="​">
+<meta property="og:title" content="三元的春暖花開（한국어）">
+<meta property="og:description" content="​">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<title>三元的春暖花開（한국어）</title>
+<style>
+:root{--bg:#f3f4f2;--ink:#1c2430;--ink2:#5a6472;--acc:#0f4c81}
+@media (prefers-color-scheme:dark){:root{--bg:#14181d;--ink:#e8ecf0;--ink2:#9aa5b1;--acc:#6aa8e8}}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif}
+main{max-width:1280px;margin:0 auto;padding:16px}
+h1{font-size:clamp(20px,3.2vw,30px);margin:6px 0 4px}p{color:var(--ink2);margin:0 0 12px;line-height:1.6}
+video{width:100%;aspect-ratio:16/9;background:#000;border-radius:8px;display:block}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+nav a{color:#fff;background:var(--acc);text-decoration:none;padding:8px 14px;border-radius:18px;font-size:15px}
+small{color:var(--ink2)}
+#msg{display:none;margin:10px 0;padding:10px 12px;border-radius:8px;background:#fff3cd;color:#5c4400}
+</style></head><body><main>
+<h1>三元的春暖花開（한국어）</h1>
+<p>재생 시간 19분 59초 | 720p 스트리밍</p>
+<video id="v" controls playsinline preload="metadata" poster="hls/7db6adb236/poster.jpg"></video>
+<div id="msg">이 브라우저에서는 스트리밍 동영상을 재생할 수 없습니다. Chrome 또는 Safari로 열어 주세요.</div>
+<nav><a href="./">인터랙티브 3D 투어</a></nav>
+<small>설계 생산능력 25,000 톤/년 | 3D 모델(배관판 20261130e)로 녹화했으며, 최신 배치는 인터랙티브 페이지를 확인해 주세요</small>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.20/dist/hls.min.js"></script>
+<script>
+(function () {
+  var v = document.getElementById("v"), src = "hls/7db6adb236/index.m3u8";
+  var nativeHls = v.canPlayType("application/vnd.apple.mpegurl");
+  function fail() { document.getElementById("msg").style.display = "block"; }
+  if (nativeHls && /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) { v.src = src; return; }
+  if (window.Hls && Hls.isSupported()) {
+    var h = new Hls({ autoStartLoad: false, maxBufferLength: 30 }), started = false;
+    h.loadSource(src); h.attachMedia(v);
+    v.addEventListener("play", function () { if (!started) { started = true; h.startLoad(-1); } });
+    h.on(Hls.Events.ERROR, function (e, d) {
+      if (!d.fatal) return;
+      if (d.type === Hls.ErrorTypes.NETWORK_ERROR) h.startLoad();
+      else if (d.type === Hls.ErrorTypes.MEDIA_ERROR) h.recoverMediaError();
+      else fail();
+    });
+    return;
+  }
+  if (nativeHls) { v.src = src; return; }
+  fail();
+})();
+</script></body></html>
