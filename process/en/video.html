@@ -20,15 +20,15 @@ small{color:var(--ink2)}
 </style></head><body><main>
 <h1>三元的春暖花開（English）</h1>
 <p>Duration 16 min 24 s | 720p streaming (switches to 480p on slow networks)</p>
-<video id="v" controls playsinline preload="metadata" poster="hls/9e1360cffb/poster.jpg"></video>
+<video id="v" controls playsinline preload="metadata" poster="hls/3025d996f6/poster.jpg"></video>
 <div id="msg">This browser cannot play the stream. Please open the page in Chrome or Safari.</div>
 <nav><a href="./">Interactive 3D tour</a></nav>
-<small>Design capacity 25,000 t/yr | Recorded from the 3D model (piping version 20261130e); the interactive page shows the latest layout</small>
+<small>Design capacity 25,000 t/yr | Recorded from the 3D model (piping version 20261210); the interactive page shows the latest layout</small>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.20/dist/hls.min.js"></script>
 <script>
 (function () {
-  var v = document.getElementById("v"), src = "hls/9e1360cffb/index.m3u8";
+  var v = document.getElementById("v"), src = "hls/3025d996f6/index.m3u8";
   var nativeHls = v.canPlayType("application/vnd.apple.mpegurl");
   function fail() { document.getElementById("msg").style.display = "block"; }
   if (nativeHls && /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) { v.src = src; return; }
