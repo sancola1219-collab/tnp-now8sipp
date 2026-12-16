@@ -20,8 +20,8 @@ nav a{color:#fff;background:var(--btn);text-decoration:none;padding:8px 14px;bor
 </style></head><body><main>
 <div id="lang"><a href="../video.html" lang="zh-Hant">中文</a>　<a href="../en/video.html" lang="en">English</a>　<a href="../ja/video.html" lang="ja">日本語</a>　<b>한국어</b></div>
 <h1>타이난 공장 인산철 공정 투어</h1>
-<p>재생 시간 19분 12초 | 720p 스트리밍</p>
-<video id="v" controls playsinline preload="metadata" poster="hls/dbbb8db09a/poster.jpg"></video>
+<p>재생 시간 19분 45초 | 720p 스트리밍</p>
+<video id="v" controls playsinline preload="metadata" poster="hls/7df66725a2/poster.jpg"></video>
 <nav><a href="./">인터랙티브 페이지(공정별 선택 가능)</a></nav>
 <div id="msg">이 브라우저에서는 스트리밍 영상을 재생할 수 없습니다. Chrome 또는 Safari로 열어 주세요.</div>
 <nav id="ch"><a href="#" data-t="0">오프닝</a><a href="#" data-t="51.79">원료 입고</a><a href="#" data-t="202.45">철 잉곳 투입</a><a href="#" data-t="284.45">철 용해</a><a href="#" data-t="373.94">합성</a><a href="#" data-t="423.54">필터프레스 세척</a><a href="#" data-t="521.5">플래시 건조</a><a href="#" data-t="594.16">로터리 킬른</a><a href="#" data-t="657.82">분쇄·혼합·탈자</a><a href="#" data-t="732.16">포장</a><a href="#" data-t="787.95">제품 창고</a><a href="#" data-t="848.28">증기·압축공기</a><a href="#" data-t="915.09">순수·냉각</a><a href="#" data-t="982.43">환경</a><a href="#" data-t="1052.33">전력·마무리</a></nav>
@@ -29,7 +29,7 @@ nav a{color:#fff;background:var(--btn);text-decoration:none;padding:8px 14px;bor
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.20/dist/hls.min.js"></script>
 <script>
 (function () {
-  var v = document.getElementById("v"), src = "hls/dbbb8db09a/index.m3u8";
+  var v = document.getElementById("v"), src = "hls/7df66725a2/index.m3u8";
   var nativeHls = v.canPlayType("application/vnd.apple.mpegurl");
   function fail() { document.getElementById("msg").style.display = "block"; }
   document.querySelectorAll("#ch a").forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); v.currentTime = parseFloat(a.dataset.t); v.play(); v.scrollIntoView({ block: "center", behavior: "smooth" }); }); });
