@@ -19,8 +19,8 @@ small{color:var(--ink2)}
 #msg{display:none;margin:10px 0;padding:10px 12px;border-radius:8px;background:#fff3cd;color:#5c4400}
 </style></head><body><main>
 <h1>타이난 공장 공정 투어</h1>
-<p>재생 시간 19분 59초 | 720p 스트리밍</p>
-<video id="v" controls playsinline preload="metadata" poster="hls/0971653c33/poster.jpg"></video>
+<p>재생 시간 19분 12초 | 720p 스트리밍</p>
+<video id="v" controls playsinline preload="metadata" poster="hls/dbbb8db09a/poster.jpg"></video>
 <div id="msg">이 브라우저에서는 스트리밍 동영상을 재생할 수 없습니다. Chrome 또는 Safari로 열어 주세요.</div>
 <nav><a href="./">인터랙티브 3D 투어</a></nav>
 <small>설계 생산능력 25,000 톤/년 | 3D 모델(배관판 20261210t)로 녹화했으며, 최신 배치는 인터랙티브 페이지를 확인해 주세요</small>
@@ -28,7 +28,7 @@ small{color:var(--ink2)}
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.20/dist/hls.min.js"></script>
 <script>
 (function () {
-  var v = document.getElementById("v"), src = "hls/0971653c33/index.m3u8";
+  var v = document.getElementById("v"), src = "hls/dbbb8db09a/index.m3u8";
   var nativeHls = v.canPlayType("application/vnd.apple.mpegurl");
   function fail() { document.getElementById("msg").style.display = "block"; }
   if (nativeHls && /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) { v.src = src; return; }
