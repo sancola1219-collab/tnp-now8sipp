@@ -1,29 +1,30 @@
 <!doctype html>
-<html lang="ko" translate="no" class="notranslate"><head><meta charset="utf-8"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="ko" translate="no" class="notranslate"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="​">
-<meta property="og:title" content="타이난 공장 공정 투어">
+<meta property="og:title" content="타이난 공장 인산철 공정 투어">
 <meta property="og:description" content="​">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
-<title>타이난 공장 공정 투어</title>
+<title>타이난 공장 인산철 공정 투어</title>
 <style>
-:root{--bg:#f3f4f2;--ink:#1c2430;--ink2:#5a6472;--acc:#0f4c81}
-@media (prefers-color-scheme:dark){:root{--bg:#14181d;--ink:#e8ecf0;--ink2:#9aa5b1;--acc:#6aa8e8}}
+:root{--bg:#f3f4f2;--ink:#1c2430;--ink2:#5a6472;--acc:#0f4c81;--btn:#0f4c81}
+@media (prefers-color-scheme:dark){:root{--bg:#14181d;--ink:#e8ecf0;--ink2:#9aa5b1;--acc:#6aa8e8;--btn:#1f5c94}}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif}
 main{max-width:1280px;margin:0 auto;padding:16px}
 h1{font-size:clamp(20px,3.2vw,30px);margin:6px 0 4px}p{color:var(--ink2);margin:0 0 12px;line-height:1.6}
 video{width:100%;aspect-ratio:16/9;background:#000;border-radius:8px;display:block}
 nav{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
-nav a{color:#fff;background:var(--acc);text-decoration:none;padding:8px 14px;border-radius:18px;font-size:15px}
-small{color:var(--ink2)}
+nav a{color:#fff;background:var(--btn);text-decoration:none;padding:8px 14px;border-radius:18px;font-size:15px}
 #msg{display:none;margin:10px 0;padding:10px 12px;border-radius:8px;background:#fff3cd;color:#5c4400}
+#lang{margin:4px 0 0;font-size:14px;line-height:2;color:var(--ink2)}#lang a{color:var(--acc);text-decoration:none}#lang b{color:var(--ink)}
 </style></head><body><main>
-<h1>타이난 공장 공정 투어</h1>
+<div id="lang"><a href="../video.html" lang="zh-Hant">中文</a>　<a href="../en/video.html" lang="en">English</a>　<a href="../ja/video.html" lang="ja">日本語</a>　<b>한국어</b></div>
+<h1>타이난 공장 인산철 공정 투어</h1>
 <p>재생 시간 19분 12초 | 720p 스트리밍</p>
 <video id="v" controls playsinline preload="metadata" poster="hls/dbbb8db09a/poster.jpg"></video>
-<div id="msg">이 브라우저에서는 스트리밍 동영상을 재생할 수 없습니다. Chrome 또는 Safari로 열어 주세요.</div>
-<nav><a href="./">인터랙티브 3D 투어</a></nav>
-<small>설계 생산능력 25,000 톤/년 | 3D 모델(배관판 20261210t)로 녹화했으며, 최신 배치는 인터랙티브 페이지를 확인해 주세요</small>
+<nav><a href="./">인터랙티브 페이지(공정별 선택 가능)</a></nav>
+<div id="msg">이 브라우저에서는 스트리밍 영상을 재생할 수 없습니다. Chrome 또는 Safari로 열어 주세요.</div>
+<nav id="ch"><a href="#" data-t="0">오프닝</a><a href="#" data-t="51.79">원료 입고</a><a href="#" data-t="202.45">철 잉곳 투입</a><a href="#" data-t="284.45">철 용해</a><a href="#" data-t="373.94">합성</a><a href="#" data-t="423.54">필터프레스 세척</a><a href="#" data-t="521.5">플래시 건조</a><a href="#" data-t="594.16">로터리 킬른</a><a href="#" data-t="657.82">분쇄·혼합·탈자</a><a href="#" data-t="732.16">포장</a><a href="#" data-t="787.95">제품 창고</a><a href="#" data-t="848.28">증기·압축공기</a><a href="#" data-t="915.09">순수·냉각</a><a href="#" data-t="982.43">환경</a><a href="#" data-t="1052.33">전력·마무리</a></nav>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.20/dist/hls.min.js"></script>
 <script>
@@ -31,11 +32,12 @@ small{color:var(--ink2)}
   var v = document.getElementById("v"), src = "hls/dbbb8db09a/index.m3u8";
   var nativeHls = v.canPlayType("application/vnd.apple.mpegurl");
   function fail() { document.getElementById("msg").style.display = "block"; }
+  document.querySelectorAll("#ch a").forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); v.currentTime = parseFloat(a.dataset.t); v.play(); v.scrollIntoView({ block: "center", behavior: "smooth" }); }); });
   if (nativeHls && /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) { v.src = src; return; }
   if (window.Hls && Hls.isSupported()) {
     var h = new Hls({ autoStartLoad: false, maxBufferLength: 30 }), started = false;
     h.loadSource(src); h.attachMedia(v);
-    v.addEventListener("play", function () { if (!started) { started = true; h.startLoad(-1); } });
+    v.addEventListener("play", function () { if (!started) { started = true; h.startLoad(v.currentTime || -1); } });
     h.on(Hls.Events.ERROR, function (e, d) {
       if (!d.fatal) return;
       if (d.type === Hls.ErrorTypes.NETWORK_ERROR) h.startLoad();
