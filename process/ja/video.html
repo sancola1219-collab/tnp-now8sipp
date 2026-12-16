@@ -20,8 +20,8 @@ nav a{color:#fff;background:var(--btn);text-decoration:none;padding:8px 14px;bor
 </style></head><body><main>
 <div id="lang"><a href="../video.html" lang="zh-Hant">中文</a>　<a href="../en/video.html" lang="en">English</a>　<b>日本語</b>　<a href="../ko/video.html" lang="ko">한국어</a></div>
 <h1>台南工場 リン酸鉄製造工程ツアー</h1>
-<p>再生時間 21 分 41 秒｜720p ストリーミング</p>
-<video id="v" controls playsinline preload="metadata" poster="hls/ce925b2d93/poster.jpg"></video>
+<p>再生時間 22 分 17 秒｜720p ストリーミング</p>
+<video id="v" controls playsinline preload="metadata" poster="hls/1578baafd0/poster.jpg"></video>
 <nav><a href="./">インタラクティブページ（各工程を選べます）</a></nav>
 <div id="msg">このブラウザではストリーミング動画を再生できません。Chrome または Safari で開いてください。</div>
 <nav id="ch"><a href="#" data-t="0">オープニング</a><a href="#" data-t="58.3">原料受入</a><a href="#" data-t="232.51">鉄インゴット投入</a><a href="#" data-t="328.62">鉄溶解</a><a href="#" data-t="431.79">合成</a><a href="#" data-t="489.5">フィルタープレス洗浄</a><a href="#" data-t="600.42">フラッシュ乾燥</a><a href="#" data-t="681.89">ロータリーキルン</a><a href="#" data-t="752.08">粉砕・混合・脱磁</a><a href="#" data-t="828.8">包装</a><a href="#" data-t="893.54">製品倉庫</a><a href="#" data-t="961.46">蒸気・圧縮空気</a><a href="#" data-t="1036.62">純水・冷却</a><a href="#" data-t="1113.12">環境</a><a href="#" data-t="1190.54">電力・まとめ</a></nav>
@@ -29,7 +29,7 @@ nav a{color:#fff;background:var(--btn);text-decoration:none;padding:8px 14px;bor
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.20/dist/hls.min.js"></script>
 <script>
 (function () {
-  var v = document.getElementById("v"), src = "hls/ce925b2d93/index.m3u8";
+  var v = document.getElementById("v"), src = "hls/1578baafd0/index.m3u8";
   var nativeHls = v.canPlayType("application/vnd.apple.mpegurl");
   function fail() { document.getElementById("msg").style.display = "block"; }
   document.querySelectorAll("#ch a").forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); v.currentTime = parseFloat(a.dataset.t); v.play(); v.scrollIntoView({ block: "center", behavior: "smooth" }); }); });
